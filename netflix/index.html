@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title><link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header>
+        <h1>quem esta assistindo?</h1>
+    </header>
+    <main>
+        <ul>
+            <li>
+                <a href="/catalogo/catalogo.html" class="perfil1">
+                    <section class="profile">
+                        <img src="/asseets/perfil 1.jpg" alt="Foto do perfil de Leandro">
+                        <p>Leandro</p>
+                    </section>
+                </a>
+            </li>
+            <li>
+                <a href="/catalogo/catalogo.html" class="perfil2">
+                    <section class="profile">
+                        <img src="/asseets/perfil 2.jpg" alt="Foto do perfil de Rayssa">
+                        <p>Rayssa</p>
+                    </section>
+                </a>
+            </li>
+        </ul>
+    </main>
+    <script>
+        const profileLinks = document.querySelectorAll('main ul li a');
+        profileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                const name = link.dataset.name || link.querySelector('p')?.textContent?.trim();
+                const img = link.dataset.img || link.querySelector('img')?.src;
+
+                if (name) {
+                    localStorage.setItem('perfilAtivoNome', name);
+                }
+                if (img) {
+                    localStorage.setItem('perfilAtivoImagem', img);
+                }
+            });
+        });
+
+        const themeToggle = document.createElement('button');
+        themeToggle.setAttribute('aria-label', 'Alternar entre modo claro e escuro');
+        themeToggle.id = 'theme-toggle';
+
+        document.body.appendChild(themeToggle);
+
+        const saved = localStorage.getItem('theme');
+
+        function setTheme(theme) {
+            document.body.classList.remove('light-theme', 'dark-theme');
+            document.body.classList.add(`${theme}-theme`);
+            themeToggle.classList.remove('light', 'dark');
+            themeToggle.classList.add(theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('dark-theme');
+            setTheme(isDark ? 'light' : 'dark');
+        });
+
+        if (saved === 'light' || saved === 'dark') {
+            setTheme(saved);
+        } else {
+            setTheme('dark');
+        }
+    </script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+/* Estilos inspirados na Netflix */
+
+body {
+    /* Define a cor de fundo da página como preto */
+    background-color: #000;
+    /* Define a cor do texto como branco */
+    color: #fff;
+    /* Define a família de fontes como Arial ou sans-serif */
+    font-family: Arial, sans-serif;
+    /* Remove a margem externa do elemento */
+    margin: 0;
+    /* Remove o preenchimento interno do elemento */
+    padding: 0;
+    /* Define o layout como flexível */
+    display: flex;
+    /* Define a direção do flex como coluna */
+    flex-direction: column;
+    /* Centraliza o conteúdo verticalmente */
+    justify-content: center;
+    /* Centraliza o conteúdo horizontalmente */
+    align-items: center;
+    /* Define a altura como 100% da altura da viewport */
+    height: 100vh;
+}
+
+header {
+    /* Alinha o texto ao centro */
+    text-align: center;
+    /* Define a margem inferior como 50 pixels */
+    margin-bottom: 50px;
+}
+
+h1 {
+    /* Define o tamanho da fonte como 3 rem */
+    font-size: 3rem;
+    /* Define o peso da fonte como normal */
+    font-weight: normal;
+    /* Remove a margem do elemento */
+    margin: 0;
+}
+
+main {
+    /* Remove marcadores de lista se main tiver lista interna */
+    list-style: none;
+    /* Define o layout como flexível */
+    display: flex;
+    /* Centraliza o conteúdo horizontalmente */
+    justify-content: center;
+    /* Define o espaço entre os itens como 40 pixels */
+    gap: 40px;
+    /* Permite que os itens quebrem para a próxima linha se necessário */
+    flex-wrap: wrap;
+}
+
+ul {
+    /* Remove marcadores de lista dos elementos ul */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    /* Garante que as listas não adicionem espaço indesejado */
+    margin: 0;
+    padding: 0;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 999;
+    width: 48px;
+    height: 26px;
+    border: 2px solid #fff;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+#theme-toggle::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #fff;
+    transition: transform 0.25s ease;
+}
+
+#theme-toggle.dark::before {
+    transform: translateX(20px);
+}
+
+#theme-toggle.light::before {
+    transform: translateX(0);
+}
+
+#theme-toggle.dark {
+    border-color: #000;
+    background-color: #fff;
+}
+
+#theme-toggle.light {
+    border-color: #fff;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+body.dark-theme {
+    background-color: #000;
+    color: #fff;
+}
+
+body.light-theme {
+    background-color: #f0f0f0;
+    color: #111;
+}
+
+body.light-theme header h1,
+body.light-theme .profile p {
+    color: #111;
+}
+
+body.dark-theme header h1,
+body.dark-theme .profile p {
+    color: #fff;
+}
+
+.profile {
+    /* Define o layout como flexível */
+    display: flex;
+    /* Define a direção do flex como coluna */
+    flex-direction: column;
+    /* Centraliza os itens horizontalmente */
+    align-items: center;
+    /* Define o cursor como ponteiro para indicar interatividade */
+    cursor: pointer;
+    /* Define uma transição suave para a transformação */
+    transition: transform 0.3s ease;
+}
+
+.profile:hover {
+    /* Aumenta a escala do elemento em 10% no hover */
+    transform: scale(1.1);
+}
+
+.profile img {
+    /* Define a largura da imagem como 120 pixels */
+    width: 120px;
+    /* Define a altura da imagem como 120 pixels */
+    height: 120px;
+    /* Define o raio da borda como 50% para torná-la circular */
+    border-radius: 50%;
+    /* Ajusta a imagem para cobrir o espaço sem distorcer */
+    object-fit: cover;
+    /* Define a margem inferior como 10 pixels */
+    margin-bottom: 10px;
+}
+
+.profile p {
+    /* Define o tamanho da fonte como 1.2 rem */
+    font-size: 1.2rem;
+    /* Remove a margem do elemento */
+    margin: 0;
+    /* Alinha o texto ao centro */
+    text-align: center;
+}
+
+/* responsividade para dispositivos maiores */
+@media (min-width: 1024px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 40px;
+    }
+
+    main {
+        gap: 60px;
+    }
+
+    .profile img {
+        width: 160px;
+        height: 160px;
+    }
+
+    h1 {
+        font-size: 4rem;
+    }
+}
+
+/* responsividade para tablets */
+@media (max-width: 1023px) and (min-width: 768px) {
+    body {
+        padding: 30px;
+    }
+
+    main {
+        gap: 45px;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+
+    h1 {
+        font-size: 3.5rem;
+    }
+}
+
+/* responsividade para mobile */
+@media (max-width: 767px) {
+    body {
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 20px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    header {
+        margin-bottom: 30px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .profile {
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .profile img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .profile p {
+        font-size: 1.1rem;
+    }
+}
+
+/* perfis na horizontal em telas maiores que 900px */
+@media (min-width: 900px) {
+    main {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .profile {
+        width: auto;
+        max-width: 280px;
+    }
+}
